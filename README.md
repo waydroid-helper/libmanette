@@ -2,6 +2,23 @@
 
 The simple GObject game controller library.
 
+## Waydroid Helper fork
+
+[Waydroid Helper](https://github.com/waydroid-helper/libmanette) maintains this
+fork for the embedded Android window. It is based on
+[GNOME libmanette 0.2.13](https://gitlab.gnome.org/GNOME/libmanette/-/tree/0.2.13)
+(`990f8797da563b32f15f56d5f297d9963aa59d9c`). It includes evdev hot-unplug
+handling, SDL input index mapping, and per-device identifiers. The library
+and its `Manette-0.2.typelib` install in Waydroid Helper's gamepad directory.
+
+```sh
+git clone https://github.com/waydroid-helper/libmanette.git
+cd libmanette
+git remote add upstream https://gitlab.gnome.org/GNOME/libmanette.git
+```
+
+## Overview
+
 libmanette offers painless access to game controllers, from any programming
 language and with little dependencies. 
 
