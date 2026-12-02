@@ -34,4 +34,6 @@ G_DECLARE_FINAL_TYPE (ManetteEvdevBackend, manette_evdev_backend, MANETTE, EVDEV
 
 ManetteBackend *manette_evdev_backend_new (const char *filename);
 
+const char *manette_evdev_backend_get_instance_identifier (ManetteEvdevBackend *self);
+
 G_END_DECLS

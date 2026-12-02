@@ -28,6 +28,7 @@
 #include <unistd.h>
 #include "manette-backend-private.h"
 #include "manette-device-type-private.h"
+#include "manette-evdev-backend-private.h"
 #include "manette-event-mapping-private.h"
 #include "manette-event-private.h"
 #include "manette-mapping-manager-private.h"
@@ -329,6 +330,23 @@ manette_device_new (ManetteBackend  *backend,
   g_signal_connect_swapped (self->backend, "event", G_CALLBACK (event_cb), self);
 
   return g_steal_pointer (&self);
+}
+
+/**
+ * manette_device_get_instance_identifier:
+ * @self: a device
+ *
+ * Returns: (transfer none) (nullable): serial number or physical port, when available
+ */
+const char *
+manette_device_get_instance_identifier (ManetteDevice *self)
+{
+  g_return_val_if_fail (MANETTE_IS_DEVICE (self), NULL);
+
+  if (MANETTE_IS_EVDEV_BACKEND (self->backend))
+    return manette_evdev_backend_get_instance_identifier (MANETTE_EVDEV_BACKEND (self->backend));
+
+  return NULL;
 }
 
 /**
